@@ -1,0 +1,9 @@
+# Employee Payroll Management System
+
+# GUI framework
+# Tkinter is included with standard Python installations
+
+# Database
+# SQLite is included with Python
+
+# No external packages required currently
