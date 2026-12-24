@@ -1,34 +1,42 @@
 
 import tkinter as tk
 from tkinter import messagebox
+from dashboard import open_dashboard
 
 
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "admin123"
 
 
-def open_login():
+def open_login(root):
 
-    window = tk.Tk()
-    window.title("Admin Login")
-    window.geometry("400x350")
-    window.configure(bg="#f0f2f5")
+    root.title("Admin Login")
+    root.geometry("450x400")
+    root.configure(bg="#f0f2f5")
 
     tk.Label(
-        window,
-        text="Employee Payroll System",
-        font=("Arial", 17, "bold"),
+        root,
+        text="EMPLOYEE PAYROLL SYSTEM",
+        font=("Arial", 18, "bold"),
+        bg="#f0f2f5",
+        fg="#1a237e"
+    ).pack(pady=35)
+
+    tk.Label(
+        root,
+        text="Administrator Login",
+        font=("Arial", 14),
         bg="#f0f2f5"
-    ).pack(pady=25)
+    ).pack(pady=10)
 
-    tk.Label(window, text="Username").pack()
+    tk.Label(root, text="Username", bg="#f0f2f5").pack()
 
-    username = tk.Entry(window, width=30)
+    username = tk.Entry(root, width=30)
     username.pack(pady=8)
 
-    tk.Label(window, text="Password").pack()
+    tk.Label(root, text="Password", bg="#f0f2f5").pack()
 
-    password = tk.Entry(window, width=30, show="*")
+    password = tk.Entry(root, width=30, show="*")
     password.pack(pady=8)
 
     def login():
@@ -37,11 +45,11 @@ def open_login():
                 and password.get() == ADMIN_PASSWORD):
 
             messagebox.showinfo(
-                "Login Successful",
-                "Welcome, Administrator!"
+                "Success",
+                "Welcome Administrator!"
             )
 
-            window.destroy()
+            open_dashboard(root)
 
         else:
             messagebox.showerror(
@@ -50,10 +58,8 @@ def open_login():
             )
 
     tk.Button(
-        window,
+        root,
         text="Login",
         command=login,
         width=20
-    ).pack(pady=20)
-
-    window.mainloop()
+    ).pack(pady=25)
