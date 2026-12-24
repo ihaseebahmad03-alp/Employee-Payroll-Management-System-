@@ -30,10 +30,22 @@ def open_payroll_window():
 
     tk.Label(window, text="Select Employee").pack()
 
+  if employee_names:
     employee_menu = tk.OptionMenu(
-        window, selected, *employee_names
+        window,
+        selected,
+        employee_names[0],
+        *employee_names[1:]
     )
-    employee_menu.pack(pady=10)
+else:
+    selected.set("No employees available")
+    employee_menu = tk.OptionMenu(
+        window,
+        selected,
+        "No employees available"
+    )
+
+employee_menu.pack(pady=10)
 
     tk.Label(window, text="Payroll Month (e.g. December 2026)").pack()
 
@@ -42,7 +54,14 @@ def open_payroll_window():
 
     def process_payroll():
 
-        if not selected.get() or not month_entry.get().strip():
+        if not employees:
+    messagebox.showerror(
+        "Error",
+        "Please add an employee first"
+    )
+    return
+
+if not selected.get() or not month_entry.get().strip():
             messagebox.showerror(
                 "Error", "Select employee and enter month"
             )
